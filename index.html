@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>D Racing Kits</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
+
+  <style>
+    body{
+      margin:0;
+      background:#111;
+      color:white;
+      font-family:Arial, sans-serif;
+      padding-top:75px;
+    }
+
+    /* ===== SPLASH ===== */
+    #splash{
+      position:fixed;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:9999;
+      background:#000;
+      animation:bgLuxury 1.6s ease-out forwards;
+    }
+
+    @keyframes bgLuxury{
+      0%{background:#000;}
+      60%{background:radial-gradient(circle,#6b5a1a 0%,#000 70%);}
+      100%{background:radial-gradient(circle,#111 0%,#000 70%);}
+    }
+
+    #splash img{
+      width:180px;
+      max-width:70%;
+      animation:logoReveal 1.4s ease-out forwards;
+    }
+
+    @keyframes logoReveal{
+      0%{opacity:0;transform:scale(0.85);}
+      60%{opacity:1;transform:scale(1.05);}
+      100%{transform:scale(1);}
+    }
+
+    /* PAGE FADE */
+    #page{opacity:0;transition:0.4s;}
+    #page.show{opacity:1;}
+
+    /* ===== NAVBAR ===== */
+    .topbar{
+      background:linear-gradient(90deg,#000,#111);
+      border-bottom:2px solid gold;
+      transition:0.3s;
+    }
+
+    /* 🔥 NAVBAR HIDE WHEN MENU OPEN */
+    body.menu-open .topbar{
+      opacity:0;
+      pointer-events:none;
+    }
+
+    .brand-center{
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      font-family:'Audiowide', cursive;
+      font-size:21px;
+      letter-spacing:2.5px;
+      color:#ffcc00;
+      text-shadow:0 0 12px rgba(255,204,0,0.65);
+      pointer-events:none;
+    }
+
+    .topbar img{height:36px;}
+
+    /* HAMBURGER */
+    .menu-btn{
+      font-size:28px;
+      color:#ffcc00;
+      background:none;
+      border:none;
+      transition:transform 0.3s;
+    }
+    .menu-btn.active{transform:rotate(90deg);}
+
+    /* OFFCANVAS */
+    .offcanvas{
+      background:linear-gradient(135deg,#000,#0d0d0d);
+      color:white;
+      transform:translateX(-100%) scale(0.95);
+      transition:0.45s ease;
+    }
+    .offcanvas.show{
+      transform:translateX(0) scale(1);
+    }
+
+    .offcanvas-header{
+      background:linear-gradient(90deg,#ffcc00,#ff9900);
+      color:black;
+    }
+
+    .menu-list a{
+      display:block;
+      padding:16px 22px;
+      color:white;
+      text-decoration:none;
+      font-weight:bold;
+      border-bottom:1px solid #222;
+      opacity:0;
+      transform:translateX(-20px);
+      animation:menuIn 0.45s ease forwards;
+    }
+
+    .menu-list a:nth-child(1){animation-delay:.1s}
+    .menu-list a:nth-child(2){animation-delay:.15s}
+    .menu-list a:nth-child(3){animation-delay:.2s}
+    .menu-list a:nth-child(4){animation-delay:.25s}
+    .menu-list a:nth-child(5){animation-delay:.3s}
+    .menu-list a:nth-child(6){animation-delay:.35s}
+    .menu-list a:nth-child(7){animation-delay:.4s}
+
+    @keyframes menuIn{
+      to{opacity:1;transform:translateX(0);}
+    }
+
+    .menu-list a:hover{
+      background:#ffcc00;
+      color:black;
+      padding-left:34px;
+    }
+
+    /* CARDS */
+    .card{
+      background:black;
+      border:2px solid gold;
+      border-radius:14px;
+      transition:0.3s;
+    }
+    .card:hover{
+      transform:translateY(-6px);
+      box-shadow:0 18px 35px rgba(255,204,0,0.25);
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <img src="racing logo.png">
+</div>
+
+<!-- PAGE -->
+<div id="page">
+
+<nav class="navbar topbar fixed-top px-3" style="z-index:1050;">
+  <button class="menu-btn" id="menuBtn" data-bs-toggle="offcanvas" data-bs-target="#sideMenu">☰</button>
+  <div class="brand-center">D RACING KITS</div>
+  <img src="racing logo.png">
+</nav>
+
+<div class="offcanvas offcanvas-start" id="sideMenu">
+  <div class="offcanvas-header">
+    <h5 class="fw-bold">🔥 Racing Menu</h5>
+    <button class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body p-0 menu-list">
+    <a href="index.html">🏠 Home</a>
+    <a href="car.html">🚗 Car Racing Kits</a>
+    <a href="bike.html">🏍 Bike Racing Kits</a>
+    <a href="about.html">ℹ️ About Us</a>
+    <a href="contact.html">📞 Contact</a>
+    <a href="wishlist.html">❤️ Wishlist</a>
+    <a href="cart.html">🛒 Cart</a>
+  </div>
+</div>
+
+<div class="container my-5">
+  <div class="row g-5">
+    <div class="col-md-6">
+      <div class="card">
+        <img src="racing proffesional kits.png" class="img-fluid">
+        <div class="p-4 text-center">
+          <h3>Car Racing Kits</h3>
+          <a href="car.html" class="btn btn-warning w-100">View Car Kits</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card">
+        <img src="bike racing kits proffesional.png" class="img-fluid">
+        <div class="p-4 text-center">
+          <h3>Bike Racing Kits</h3>
+          <a href="bike.html" class="btn btn-warning w-100">View Bike Kits</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+const splash=document.getElementById("splash");
+const page=document.getElementById("page");
+const menuBtn=document.getElementById("menuBtn");
+const menu=document.getElementById("sideMenu");
+
+/* SPLASH FLOW */
+if(sessionStorage.getItem("splashShown")){
+  splash.style.display="none";
+  page.classList.add("show");
+}else{
+  setTimeout(()=>{
+    splash.style.display="none";
+    page.classList.add("show");
+    sessionStorage.setItem("splashShown","true");
+  },1600);
+}
+
+/* 🔥 NAVBAR HIDE FIX */
+menu.addEventListener("shown.bs.offcanvas",()=>{
+  document.body.classList.add("menu-open");
+  menuBtn.classList.add("active");
+});
+menu.addEventListener("hidden.bs.offcanvas",()=>{
+  document.body.classList.remove("menu-open");
+  menuBtn.classList.remove("active");
+});
+</script>
+
+</body>
+</html>

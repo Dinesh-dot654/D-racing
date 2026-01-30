@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Your Cart</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#0b0b0b;
+  color:white;
+}
+
+/* HEADER */
+.header{
+  background:#000;
+  padding:18px;
+  border-bottom:2px solid #00ffcc;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.header a{
+  color:#00ffcc;
+  text-decoration:none;
+  font-weight:bold;
+}
+.header h2{
+  margin:0;
+  font-size:20px;
+}
+
+/* CONTAINER */
+.container{
+  width:92%;
+  max-width:750px;
+  margin:25px auto;
+}
+
+/* CART ROW */
+.row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px 18px;
+  margin-bottom:14px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(0,255,204,0.35);
+  border-radius:14px;
+  backdrop-filter:blur(6px);
+  transition:0.25s;
+}
+.row:hover{
+  background:rgba(255,255,255,0.06);
+}
+
+/* LEFT */
+.row-left{
+  display:flex;
+  flex-direction:column;
+}
+.name{
+  font-weight:bold;
+  font-size:16px;
+}
+.price{
+  margin-top:4px;
+  color:#ffcc00;
+  font-weight:bold;
+}
+
+/* REMOVE */
+.remove{
+  background:none;
+  border:none;
+  color:#ff5f5f;
+  font-weight:bold;
+  cursor:pointer;
+}
+.remove:hover{
+  text-decoration:underline;
+}
+
+/* EMPTY */
+.empty{
+  text-align:center;
+  padding:60px 0;
+  opacity:0.85;
+  font-size:18px;
+}
+
+/* SUMMARY */
+.summary{
+  margin-top:30px;
+  padding:22px;
+  background:linear-gradient(135deg,#000,#111);
+  border:2px solid #ffcc00;
+  border-radius:20px;
+  text-align:center;
+}
+.summary h3{
+  margin:0 0 10px;
+  color:#ffcc00;
+}
+.summary .amount{
+  font-size:28px;
+  font-weight:bold;
+  color:#00ffcc;
+}
+
+/* CHECKOUT */
+.checkout{
+  margin-top:20px;
+  width:100%;
+  padding:16px;
+  font-size:17px;
+  font-weight:bold;
+  border:none;
+  border-radius:16px;
+  background:#00ffcc;
+  cursor:pointer;
+  transition:0.2s;
+}
+.checkout:active{
+  transform:scale(0.96);
+  box-shadow:0 0 30px rgba(0,255,204,0.9);
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <a href="index.html">⬅ Home</a>
+  <h2>Your Cart</h2>
+  <a href="checkout.html">Checkout</a>
+</div>
+
+<div class="container" id="cartBox"></div>
+
+<div class="container">
+  <div class="summary" id="summary"></div>
+  <button class="checkout" onclick="goCheckout()">Proceed to Checkout</button>
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+const box = document.getElementById("cartBox");
+const summary = document.getElementById("summary");
+
+function renderCart(){
+  box.innerHTML="";
+  let total=0;
+
+  if(cart.length===0){
+    box.innerHTML=`<div class="empty">🛒 Your cart is empty</div>`;
+    summary.style.display="none";
+    return;
+  }
+
+  cart.forEach((i,idx)=>{
+    total+=i.pr;
+    box.innerHTML+=`
+      <div class="row">
+        <div class="row-left">
+          <div class="name">${i.p}</div>
+          <div class="price">₹${i.pr}</div>
+        </div>
+        <button class="remove" onclick="removeItem(${idx})">Remove</button>
+      </div>
+    `;
+  });
+
+  summary.style.display="block";
+  summary.innerHTML=`
+    <h3>Total Amount</h3>
+    <div class="amount">₹${total}</div>
+  `;
+  localStorage.setItem("total",total);
+}
+
+function removeItem(i){
+  cart.splice(i,1);
+  localStorage.setItem("cart",JSON.stringify(cart));
+  renderCart();
+}
+
+function goCheckout(){
+  if(cart.length===0){
+    alert("Cart is empty!");
+    return;
+  }
+  location.href="checkout.html";
+}
+
+renderCart();
+</script>
+
+</body>
+</html>

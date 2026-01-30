@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Wishlist</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#0e0e0e;
+  color:white;
+}
+
+/* NAVBAR */
+.navbar{
+  background:linear-gradient(90deg,#000,#111);
+  padding:15px 18px;
+  border-bottom:2px solid hotpink;
+}
+.navbar a{
+  color:hotpink;
+  text-decoration:none;
+  font-weight:bold;
+  font-size:16px;
+}
+
+/* CONTAINER */
+.container{
+  width:92%;
+  max-width:700px;
+  margin:25px auto;
+}
+
+/* WISHLIST CARD */
+.item{
+  background:linear-gradient(135deg,#000,#14000a);
+  border:2px solid hotpink;
+  border-radius:18px;
+  padding:18px;
+  margin-bottom:18px;
+  box-shadow:0 12px 30px rgba(255,105,180,0.18);
+  transition:0.25s;
+}
+.item:hover{
+  transform:translateY(-4px);
+}
+
+/* NAME + PRICE */
+.item-name{
+  font-size:17px;
+  font-weight:bold;
+}
+.item-price{
+  margin-top:6px;
+  font-size:15px;
+  font-weight:bold;
+  color:#ffcc00;
+}
+
+/* BUTTON ROW */
+.actions{
+  display:flex;
+  gap:10px;
+  margin-top:14px;
+}
+
+/* BUTTONS */
+button{
+  flex:1;
+  padding:12px;
+  font-weight:bold;
+  border:none;
+  border-radius:14px;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+/* ADD TO CART */
+.cart{
+  background:#ffcc00;
+}
+.cart:active{
+  transform:scale(0.95);
+  box-shadow:0 0 20px rgba(255,204,0,0.9);
+}
+
+/* REMOVE */
+.remove{
+  background:#ff3b6f;
+  color:white;
+}
+.remove:active{
+  transform:scale(0.95);
+  box-shadow:0 0 20px rgba(255,59,111,0.9);
+}
+
+/* EMPTY STATE */
+.empty{
+  text-align:center;
+  padding:60px 0;
+  font-size:18px;
+  opacity:0.85;
+}
+.empty span{
+  font-size:42px;
+  display:block;
+  margin-bottom:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+  <a href="index.html">⬅ Home</a>
+</div>
+
+<div class="container" id="wish"></div>
+
+<script>
+let w = JSON.parse(localStorage.getItem("wishlist")) || [];
+let box = document.getElementById("wish");
+
+function renderWish(){
+  box.innerHTML = "";
+
+  if(w.length === 0){
+    box.innerHTML = `
+      <div class="empty">
+        <span>❤️</span>
+        Your wishlist is empty
+      </div>`;
+    return;
+  }
+
+  w.forEach((i,idx)=>{
+    box.innerHTML += `
+      <div class="item">
+        <div class="item-name">${i.p}</div>
+        <div class="item-price">₹${i.pr}</div>
+
+        <div class="actions">
+          <button class="cart" onclick="addToCart(${idx})">Add to Cart</button>
+          <button class="remove" onclick="removeWish(${idx})">Remove</button>
+        </div>
+      </div>
+    `;
+  });
+}
+
+function addToCart(i){
+  let c = JSON.parse(localStorage.getItem("cart")) || [];
+  c.push(w[i]);
+  localStorage.setItem("cart", JSON.stringify(c));
+  alert("Added to cart 🛒");
+}
+
+function removeWish(i){
+  w.splice(i,1);
+  localStorage.setItem("wishlist", JSON.stringify(w));
+  renderWish();
+}
+
+renderWish();
+</script>
+
+</body>
+</html>
